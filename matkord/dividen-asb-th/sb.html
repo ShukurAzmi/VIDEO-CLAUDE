@@ -2,7 +2,7 @@
 <script src="beats.js"></script><script src="engine.js"></script>
 <script>
 const R=0.95;
-BEATS.forEach(b=>{b._st=b.t0/R;b._dur=(b.t1-b.t0)/R;});
+BEATS.forEach(b=>{b._st=mapT(b.t0);b._dur=mapT(b.t1-0.001)-b._st;});
 function tagAt(t){let s=TAGS[0][1];for(const [a,b] of TAGS) if(t>=a) s=b;return s;}
 const fmt=s=>{s=Math.round(s*10)/10;return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0');};
 window.sheet=(n)=>{
@@ -13,7 +13,7 @@ window.sheet=(n)=>{
   for(let i=0;i<12;i++){const bi=n*12+i;const b=BEATS[bi];if(!b)break;
     const ox=10+(i%4)*W, oy=70+Math.floor(i/4)*H;
     x.save();x.translate(ox,oy);x.beginPath();x.rect(0,0,360,640);x.clip();
-    drawCard(x,b,3,{static:true,tag:tagAt(b.t0),talk:0.5});x.restore();
+    drawCard(x,b,3,{static:true,tag:tagAt(b.t0),talk:0.5,adilaPH:true});x.restore();
     const changed=TAGS.some(t=>t[0]===b.t0)&&bi>0;
     x.fillStyle='#e8762b';x.beginPath();x.arc(ox+24,oy+24,20,0,7);x.fill();x.fillStyle='#fff';x.font='800 20px Inter';x.textAlign='center';x.fillText(bi+1,ox+24,oy+25);
     if(b.broll){x.fillStyle='#7b3fc4';x.beginPath();x.arc(ox+336,oy+24,18,0,7);x.fill();x.fillStyle='#fff';x.font='800 11px Inter';x.fillText('B-roll',ox+336,oy+25);}

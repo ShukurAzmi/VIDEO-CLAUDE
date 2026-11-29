@@ -174,6 +174,9 @@ function drawAdila(ctx, T, talk) {
   ctx.restore();
 }
 
+function drawAdilaImg(ctx, img, T, talk) { // gambar Adila asli: muat dalam x-10..172, y397..640, dasar di bawah
+  const bw = 182, bh = 243, k = Math.min(bw / img.width, bh / img.height); const w = img.width * k, h = img.height * k;
+  const bob = Math.sin(T * 1.5) * 1.5 + talk * 1.2; ctx.drawImage(img, -10 + (bw - w) / 2, 640 - h + bob, w, h); }
 // ---------- Kad penuh ----------
 // opts: {static:true} untuk storyboard (semua item muncul), talk (0..1), tag, noOverlay, onlyChars
 function drawCard(ctx, beat, T, opts = {}) {
@@ -196,7 +199,10 @@ function drawCard(ctx, beat, T, opts = {}) {
   ctx.restore();
   if (opts.noOverlay) return;
   drawTag(ctx, opts.tag);
-  drawAdila(ctx, T, opts.talk ?? 0.4);
+  if (opts.adilaImg) drawAdilaImg(ctx, opts.adilaImg, T, opts.talk ?? 0.4);
+  else if (opts.adilaPH) { ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.setLineDash([6, 5]); ctx.strokeStyle = '#7b3fc4'; ctx.lineWidth = 2; rr(ctx, 2, 400, 128, 236, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7b3fc4'; ctx.font = `800 15px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('GAMBAR', 66, 500); ctx.fillText('ADILA', 66, 520); ctx.font = `600 11px ${FONT}`; ctx.fillText('(dari skill MATKORD)', 66, 542); ctx.restore(); }
+  else drawAdila(ctx, T, opts.talk ?? 0.4);
   drawSub(ctx, beat.s);
 }
 if (typeof module !== 'undefined') module.exports = { drawCard };
