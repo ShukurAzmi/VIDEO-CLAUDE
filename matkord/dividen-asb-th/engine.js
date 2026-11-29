@@ -174,9 +174,10 @@ function drawAdila(ctx, T, talk) {
   ctx.restore();
 }
 
-function drawAdilaImg(ctx, img, T, talk) { // gambar Adila asli: muat dalam x-10..172, y397..640, dasar di bawah
-  const bw = 182, bh = 243, k = Math.min(bw / img.width, bh / img.height); const w = img.width * k, h = img.height * k;
-  const bob = Math.sin(T * 1.5) * 1.5 + talk * 1.2; ctx.drawImage(img, -10 + (bw - w) / 2, 640 - h + bob, w, h); }
+function drawAdilaImg(ctx, img, T, talk) { // gambar Adila asli (matkord/assets/adila.png)
+  const h = 243, w = img.width * h / img.height; const bob = Math.sin(T * 1.6) * 1.2 - talk * 2.2;
+  const sc = 1 + talk * 0.012; ctx.save(); ctx.translate(-10 + w / 2, 648); ctx.rotate(Math.sin(T * 0.9) * 0.008); ctx.scale(sc, sc);
+  ctx.drawImage(img, -w / 2, -h + bob, w, h); ctx.restore(); }
 // ---------- Kad penuh ----------
 // opts: {static:true} untuk storyboard (semua item muncul), talk (0..1), tag, noOverlay, onlyChars
 function drawCard(ctx, beat, T, opts = {}) {
