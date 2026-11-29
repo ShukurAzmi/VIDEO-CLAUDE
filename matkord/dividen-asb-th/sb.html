@@ -1,0 +1,29 @@
+<html><body style="margin:0;background:#222"><canvas id="c"></canvas>
+<script src="beats.js"></script><script src="engine.js"></script>
+<script>
+const R=0.95;
+BEATS.forEach(b=>{b._st=mapT(b.t0);b._dur=mapT(b.t1-0.001)-b._st;});
+function tagAt(t){let s=TAGS[0][1];for(const [a,b] of TAGS) if(t>=a) s=b;return s;}
+const fmt=s=>{s=Math.round(s*10)/10;return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0');};
+window.sheet=(n)=>{
+  const c=document.getElementById('c');const W=380,H=800;c.width=4*W+20;c.height=3*H+70;
+  const x=c.getContext('2d');x.fillStyle='#1b1b1b';x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#f4d26b';x.font='800 30px Inter';x.textAlign='left';x.textBaseline='middle';
+  x.fillText(`STORYBOARD MATKORD — Dividen ASB & Tabung Haji  (helaian ${n+1}/${Math.ceil(BEATS.length/12)})`,20,35);
+  for(let i=0;i<12;i++){const bi=n*12+i;const b=BEATS[bi];if(!b)break;
+    const ox=10+(i%4)*W, oy=70+Math.floor(i/4)*H;
+    x.save();x.translate(ox,oy);x.beginPath();x.rect(0,0,360,640);x.clip();
+    drawCard(x,b,3,{static:true,tag:tagAt(b.t0),talk:0.3,adilaImg:window.AD});x.restore();
+    const changed=TAGS.some(t=>t[0]===b.t0)&&bi>0;
+    x.fillStyle='#e8762b';x.beginPath();x.arc(ox+24,oy+24,20,0,7);x.fill();x.fillStyle='#fff';x.font='800 20px Inter';x.textAlign='center';x.fillText(bi+1,ox+24,oy+25);
+    if(b.broll){x.fillStyle='#7b3fc4';x.beginPath();x.arc(ox+336,oy+24,18,0,7);x.fill();x.fillStyle='#fff';x.font='800 11px Inter';x.fillText('B-roll',ox+336,oy+25);}
+    if(changed){x.fillStyle='#c9a227';x.font='800 12px Inter';x.fillText('✦ sapuan emas',ox+300,oy+130);}
+    x.textAlign='left';x.fillStyle='#fff';x.font='700 15px Inter';
+    x.fillText(`${fmt(b._st)} – ${fmt(b._st+b._dur)}`,ox,oy+660);
+    x.fillStyle='#ddd';x.font='600 14px Inter';let L=wrap(x,'“'+b.s+'”',360);L.slice(0,3).forEach((l,j)=>x.fillText(l,ox,oy+684+j*18));
+    x.fillStyle='#b98cf0';x.font='700 13px Inter, "Noto Color Emoji"';L=wrap(x,'Cue: '+b.cue,360);L.slice(0,3).forEach((l,j)=>x.fillText(l,ox,oy+742+j*17));
+  }
+  return c.toDataURL('image/jpeg',0.85);
+};
+window.AD=new Image();window.AD.src='adila.png';window.AD.decode().then(()=>document.fonts.load('20px Inter')).then(()=>document.fonts.load('20px "Noto Color Emoji"','💵')).then(()=>{window.ready=true;});
+</script></body></html>
