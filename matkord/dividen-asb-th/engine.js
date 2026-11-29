@@ -182,7 +182,7 @@ function drawAdilaImg(ctx, img, T, talk) { // gambar Adila asli (matkord/assets/
 // opts: {static:true} untuk storyboard (semua item muncul), talk (0..1), tag, noOverlay, onlyChars
 function drawCard(ctx, beat, T, opts = {}) {
   beat._static = !!opts.static;
-  drawBG(ctx, beat, T);
+  if (!opts.itemsOnly) drawBG(ctx, beat, T);
   ctx.save();
   // zum perlahan + skala 0.8 sekitar (215,112)
   const loc = opts.static ? 1 : (T - beat._st);
@@ -191,12 +191,12 @@ function drawCard(ctx, beat, T, opts = {}) {
   ctx.translate(215 + shake, 112); ctx.scale(0.8 * z, 0.8 * z); ctx.translate(-215, -112);
   for (const it of beat.it) {
     let k = 1;
-    if (!opts.static) { const ct = beat._st + it.c * beat._dur - 0.12; const p = (T - ct) / 0.32; if (it.c > 0 || T < beat._st) { if (p <= 0) continue; k = backOut(p); } }
+    if (!opts.static) { const ct = beat._st + it.c * beat._dur - 0.12; const p = (T - ct) / 0.32; if (it.c > 0) { if (p <= 0) continue; k = backOut(p); } }
     if (it.shrink && !opts.static) { k *= 1 - 0.45 * Math.min(1, Math.max(0, (T - beat._st - beat._dur * 0.5) / 1.0)); }
     if (k !== 1) { const ax = it.x ?? (it.x1 + it.x2) / 2, ay = (it.k === 'char') ? it.y : (it.y ?? (it.y1 + it.y2) / 2); ctx.save(); ctx.translate(ax, ay); ctx.scale(k, k); ctx.translate(-ax, -ay); drawItem(ctx, it, T, beat); ctx.restore(); }
     else drawItem(ctx, it, T, beat);
   }
-  if (beat.shine) { const sx = ((T * 120) % 600) - 120; const g = ctx.createLinearGradient(sx, 0, sx + 80, 80); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,250,220,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 120, 360, 360); }
+  if (beat.shine && !opts.itemsOnly) { const sx = ((T * 120) % 600) - 120; const g = ctx.createLinearGradient(sx, 0, sx + 80, 80); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,250,220,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 120, 360, 360); }
   ctx.restore();
   if (opts.noOverlay) return;
   drawTag(ctx, opts.tag);

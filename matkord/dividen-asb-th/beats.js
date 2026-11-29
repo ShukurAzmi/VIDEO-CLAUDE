@@ -30,7 +30,7 @@ const BEATS = [
  {t0:21.46,t1:24.54,s:'tapi stay dalam nilai ringgit',cue:'💵 dikunci 🔒 dalam kotak RM pada "ringgit"',
   broll:1,it:[{k:'box',t:'RM',x:180,y:320,w:170,h:120,bg:'#8a1c1c',fs:48,c:0},{k:'emo',e:'💵',x:180,y:220,s:50,c:0.2},{k:'emo',e:'🔒',x:250,y:370,s:50,c:0.7}]},
  {t0:24.54,t1:28.82,s:'yang mana nilai dia boleh jatuh bila inflasi kita makin meningkat',cue:'📉 pada "jatuh", 📈 INFLASI pada "meningkat"',
-  broll:1,it:[{k:'graph',x:40,y:170,w:290,h:220,c:0},{k:'emo',e:'📉',x:110,y:420,s:44,c:0.3},{k:'txt',t:'Nilai RM',x:110,y:465,s:16,col:'#8a1c1c',c:0.3},{k:'emo',e:'📈',x:260,y:420,s:44,c:0.8},{k:'txt',t:'INFLASI',x:260,y:465,s:16,col:'#b8860b',c:0.8}]},
+  broll:1,it:[{k:'graph',x:40,y:170,w:290,h:220,c:0},{k:'emo',e:'📉',x:115,y:400,s:44,c:0.3},{k:'txt',t:'Nilai RM',x:115,y:440,s:16,col:'#8a1c1c',c:0.3},{k:'emo',e:'📈',x:260,y:400,s:44,c:0.8},{k:'txt',t:'INFLASI',x:260,y:440,s:16,col:'#b8860b',c:0.8}]},
  {t0:28.82,t1:30.98,s:'RM5,000 tiga tahun lepas',cue:'📅 2022 pada "tiga tahun", 🛒 penuh',
   broll:1,it:[{k:'emo',e:'📅',x:90,y:200,s:60,c:0.3},{k:'txt',t:'3 tahun lepas',x:90,y:260,s:16,col:'#333',c:0.3},{k:'txt',t:'RM5,000',x:240,y:200,s:36,col:'#1d7a4a',c:0},{k:'emo',e:'🛒',x:180,y:360,s:90,c:0.5},{k:'emo',e:'🍚',x:150,y:320,s:30,c:0.6},{k:'emo',e:'🥚',x:180,y:315,s:30,c:0.65},{k:'emo',e:'🍞',x:210,y:320,s:30,c:0.7},{k:'emo',e:'🧈',x:165,y:290,s:28,c:0.75}]},
  {t0:30.98,t1:33.78,s:'tak sama ya macam RM5,000 sekarang',cue:'RM5,000 sama, 🛒 separuh kosong pada "sekarang"',

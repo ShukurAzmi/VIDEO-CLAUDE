@@ -1,0 +1,28 @@
+<html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="beats.js"></script><script src="engine.js"></script><script src="env.js"></script>
+<script>
+BEATS.forEach(b=>{b._st=mapT(b.t0);b._dur=mapT(b.t1-0.001)-b._st;});
+const TG=TAGS.map(([t,s])=>[mapT(t),s]);
+const SW=BEATS.map(b=>b._st-0.15); // masa tukar babak
+const c=document.getElementById('c'),x=c.getContext('2d');
+const off=document.createElement('canvas');off.width=1080;off.height=1920;const ox=off.getContext('2d');
+const eo=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
+function idx(t){let i=0;for(let k=0;k<SW.length;k++) if(t>=SW[k]) i=k;return i;}
+function tagAt(t){let s=TG[0][1];for(const [a,b] of TG) if(t>=a-0.15) s=b;return s;}
+window.render=(t)=>{
+  const i=idx(t),b=BEATS[i];
+  x.setTransform(3,0,0,3,0,0);
+  const p=(t-SW[i])/0.28;
+  if(i>0&&p<1){ // slide masuk
+    const e=eo(p);
+    x.save();x.translate(-120*e,0);drawCard(x,BEATS[i-1],t,{noOverlay:true});x.restore();
+    x.save();x.translate(360*(1-e),0);drawCard(x,b,t,{noOverlay:true});x.restore();
+  } else drawCard(x,b,t,{noOverlay:true});
+  // sapuan emas bila tag bertukar
+  for(const [a] of TG){const q=(t-(a-0.15))/0.55;if(a>0&&q>0&&q<1){const sx=-200+q*760;const g=x.createLinearGradient(sx,0,sx+160,120);g.addColorStop(0,'rgba(201,162,39,0)');g.addColorStop(.5,'rgba(244,210,107,.85)');g.addColorStop(1,'rgba(201,162,39,0)');x.fillStyle=g;x.fillRect(0,0,360,640);}}
+  const talk=ENV[Math.min(ENV.length-1,Math.floor(t*30))]||0;
+  drawTag(x,tagAt(t));drawAdilaImg(x,window.AD,t,talk);drawSub(x,b.s);
+};
+window.AD=new Image();window.AD.src='adila.png';
+window.AD.decode().then(()=>document.fonts.load('20px Inter')).then(()=>document.fonts.load('20px "Noto Color Emoji"','💵')).then(()=>{window.ready=true;});
+</script></body></html>
